@@ -1,4 +1,6 @@
-When we built empirica experiments across operating systems (especially including OSX with Apple Silicon and Windows Subsystem on Linux), we ran into issues that were hardware-specific, motivating the need to introduce Docker into our experimental workflow. Now, the current documentation on Empirica does not have any instructions to run a Dockerized version of the online game/experiment inside a container so that hardware issues are no longer a challenge.  
+When we built empirica experiments across operating systems (especially including OSX with Apple Silicon and Windows Subsystem on Linux), we ran into issues that were hardware-specific, motivating the need to introduce Docker into our experimental workflow. 
+
+The current documentation on Empirica does not have any instructions to run a Dockerized version of the online game/experiment inside a container but we do need to do this so that hardware issues are no longer a challenge.  
 
 <img width="1919" alt="Screenshot 2024-01-09 at 3 00 58 PM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/5d1e4a1a-7ec0-4fa6-ac6a-171536062ef5">
 
