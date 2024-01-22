@@ -7,9 +7,9 @@ The current documentation on Empirica does not have any instructions to run a Do
 # List of Steps
 
 1. [Launch a Docker container locally, I use VSCode to make life easier](https://learn.microsoft.com/en-us/visualstudio/docker/tutorials/docker-tutorial) 
-* > Install the required packages and software on the system.
+* Install the required packages and software on the system.
+* Run a container locally 
 
-* > Run a container locally 
 2. Connect a terminal to the container
 3. Install Miniconda inside the container
 4. Install npm and use it to run the Empirica installation process as described in the original instructions Google Doc
