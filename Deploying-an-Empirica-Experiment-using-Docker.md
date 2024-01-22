@@ -6,7 +6,7 @@ The current documentation on Empirica does not have any instructions to run a Do
 
 # List of Steps
 
-1. [Launch a Docker container locally, I use VSCode to make life easier](https://learn.microsoft.com/en-us/visualstudio/docker/tutorials/docker-tutorial)
+1. [Launch a Docker container locally, I use VSCode to make life easier](https://learn.microsoft.com/en-us/visualstudio/docker/tutorials/docker-tutorial) <br/>
     a. Install the required packages and software on the system.
     b. Run a container locally 
 2. Connect a terminal to the container
