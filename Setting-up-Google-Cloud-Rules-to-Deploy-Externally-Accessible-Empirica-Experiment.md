@@ -1,3 +1,5 @@
+This [DNS migration tutorial](https://blog.mindmeldwithminesh.com/5-steps-to-connect-your-godaddy-domain-to-google-cloud-vms-22f23dba2768) might be useful to some.
+
 1. Go to the [Google Cloud Console](https://console.cloud.google.com) for your project and on the top left, select the project 'Fake News Research Project'.
 
 2. Go to compute engine in the sidebar and you should see the `instance-1` machine (I should rename this but I lose the IP address if I shut it down, and then the website doesn't link correctly to the machine so let's let it be for now).
