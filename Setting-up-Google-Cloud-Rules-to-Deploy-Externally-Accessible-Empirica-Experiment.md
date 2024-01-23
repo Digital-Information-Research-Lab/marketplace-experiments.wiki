@@ -6,7 +6,7 @@
 
 <img width="660" alt="Screenshot 2024-01-22 at 5 40 53 PM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/db6378f2-7bf3-4a86-be02-02ee2c041b0e">
 
-4. Add a tag to the compute engine instance reflecting this so the network rule applies to them.
+4. Add a tag to the compute engine instance reflecting this so the network rule applies to them. This step I am actually very confused by because I don't know the difference between tags and labels and how to apply a specific tag. I recall creating tags separately in the GCP console and not actually while deploying compute instances. I would appreciate help with this. For the time being, I just apply the firewall rule to all instances, since the only things we will deploy are cloud compute instances that are public facing, to run the empirica marketplace experiment.
 
 5. Go to GoDaddy and (assuming you have access to MVA's account, or if not please talk to MVA about Products > Domains > Settings > Delegate Access) set up a DNS rule redirecting the A record to your IP address (is it a security loophole to commit this? I am guessing not since the IP is resolvable by a simple `dig` query)
 
