@@ -19,3 +19,13 @@
 <img width="1776" alt="Screenshot 2024-01-23 at 12 29 53 AM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/5e5bcf2c-d86d-4943-98f3-7e747e55be91">
 
 6. Run `ping` and the IP address of the instance to see if you can ping it. If it returns 64 byte ICMP responses, it's up, and if 56, it's down (inaccessible for ingress).
+
+<img width="816" alt="Screenshot 2024-01-23 at 12 33 29 AM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/0c0207ec-8d07-493c-9213-35b7dce02a98">
+
+7. Your job isn't done. You still have to deploy the server at this IP address and set up a caddy reverse proxy (probably as described in the [Empirica docs](https://docs.empirica.ly/guides/deploying-my-experiment) but maybe stuff fails. I haven't tried it yet). You will see this page even if you have ingress requests because your page isn't up.
+
+<img width="1221" alt="Screenshot 2024-01-23 at 12 35 00 AM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/45afcfe9-b0f5-4bca-b235-954af87a8270">
+
+
+
+
