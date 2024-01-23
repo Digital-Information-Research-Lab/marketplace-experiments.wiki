@@ -8,6 +8,14 @@
 
 4. Add a tag to the compute engine instance reflecting this so the network rule applies to them.
 
+5. Go to GoDaddy and (assuming you have access to MVA's account, or if not please talk to MVA about Products > Domains > Settings > Delegate Access) set up a DNS rule redirecting the A record to your IP address (is it a security loophole to commit this? I am guessing not since the IP is resolvable by a simple `dig` query)
+
+<img width="1327" alt="Screenshot 2024-01-23 at 12 30 14 AM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/9ec3d30c-d3cb-452e-817e-1db16563c611">
+
+
+
 5. ~~pray~~ Test the incoming network connections by enabling observability on the instance to see if ingress and egress is enabled or what's causing it to fail
+
+<img width="1776" alt="Screenshot 2024-01-23 at 12 29 53 AM" src="https://github.com/Digital-Information-Research-Lab/marketplace-experiments/assets/13250132/5e5bcf2c-d86d-4943-98f3-7e747e55be91">
 
 6. Run `ping` and the IP address of the instance to see if you can ping it. If it returns 64 byte ICMP responses, it's up, and if 56, it's down (inaccessible for ingress).
