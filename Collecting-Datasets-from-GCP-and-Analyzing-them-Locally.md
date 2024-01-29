@@ -1,3 +1,6 @@
+## [Recording Available!](https://bostonu.zoom.us/rec/share/VjDK6B5sgZcoSfMWO8eY5zX2JOphLt1rWjuHrdpbyAp4eIIikt_DKCFOzmGKwoM.ejTG-D9ArJZnBkBv
+(Access Password: &nWpC4s$))
+
 When we run`empirica export` in the production environment, there is a segfault error that occurs most likely because empirica relies on some libraries for data export that is not available / compatible with the libraries on the server.
 
 ```
