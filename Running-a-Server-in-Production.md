@@ -25,21 +25,22 @@ sudo apt install caddy
 
 ```
 vi Caddyfile # edit caddyfile to add in details 
+```
 > truthmarket.com { 
 > reverse-proxy :3000 
 > }
-sudo systemctl stop caddy
-systemctl start caddy
 ```
+sudo passwd # set password for the gcp instance
 
+sudo systemctl stop caddy # stop caddy if it's running
+sudo systemctl start caddy
+
+```
+```
 git clone git@github.com:Digital-Information-Research-Lab/empirica-dev.git
 cd empirica-dev/ && git checkout working-coasian  # change this to main when all code is merged
 
 cd consumer_producer_marketplace/
 cd client/ && npm i && cd ../server && npm i && cd ../ && empirica
 empirica bundle 
-
-sudo passwd # set password
-
-sudo systemctl caddy start
 ```
