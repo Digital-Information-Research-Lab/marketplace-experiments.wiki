@@ -43,4 +43,15 @@ cd empirica-dev/ && git checkout working-coasian  # change this to main when all
 cd consumer_producer_marketplace/
 cd client/ && npm i && cd ../server && npm i && cd ../ && empirica
 empirica bundle 
+empirica serve < tar.zst filename >
+
 ```
+
+
+## Troubleshooting
+
+1. Caddyfile permissions: Your caddyfile needs to be readable by the caddy daemon and that means either you create a group and add caddy to it and set up permissions (you really should do this if you're running a production server) OR you set up open permissions `sudo chmod 755 Caddyfile` on your caddyfile and store it as `/etc/caddy/Caddyfile` since that's the location where caddy will directly lift the config from.
+
+2. Killing an existing caddy process on your device: Sometimes caddy throws an error about not being able to bind to a port because an existing caddy process is already running. In that case use `ps aux | grep 'caddy'` to get the `pid` for the older caddy process that you need to kill. Then use `kill <pid>` to kill that process.
+
+
