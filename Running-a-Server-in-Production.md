@@ -2,7 +2,18 @@
 
 Launch a compute cloud VM instance with the right operating system. In this case I tried out the default Debian environment you get when you set up a compute cloud instance. The "deploy a custom image" and then going to marketplace and finding Ubuntu 22.04 is the right way to go it seems.
 
-Ubuntu 20.04
+### Screencaps
+I go for Ubuntu 22.04 LTS as shown in the screenshots below 
+<img width="970" alt="Screenshot 2024-08-11 at 7 43 43 PM" src="https://github.com/user-attachments/assets/b7506881-b37f-480c-a682-be8280a673fd">
+
+Set an instance name use your name so people know who launched it), select custom 8 vCPU and 8 GB RAM (you typically won't need more than this unless you are working on a human vs. human player marketplace in which case you might need more).
+
+You don't need a very large persistent disk so I stick with 10GB balanced persistent disk.
+
+<img width="807" alt="Screenshot 2024-08-11 at 7 45 55 PM" src="https://github.com/user-attachments/assets/5e2d97b1-55cd-4f76-94da-46bb2986de57">
+The above image shows where you need to modify your configurations so that you launch an Ubuntu OS.
+
+Then once launched SSH into the instance.
 
 ```
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
