@@ -13,6 +13,10 @@ You don't need a very large persistent disk so I stick with 10GB balanced persis
 <img width="807" alt="Screenshot 2024-08-11 at 7 45 55 PM" src="https://github.com/user-attachments/assets/5e2d97b1-55cd-4f76-94da-46bb2986de57">
 The above image shows where you need to modify your configurations so that you launch an Ubuntu OS.
 
+You will need some additional settings that will allow you to make firewall rules according to the instance type. You will also need to enable access to other cloud APIs for monitoring and other purposes so follow these carefully.
+
+<img width="1165" alt="Screenshot 2024-08-11 at 8 21 52 PM" src="https://github.com/user-attachments/assets/38e1480f-9f78-465b-9bc1-9dae511cb458">
+
 Then once launched SSH into the instance.
 
 ```
