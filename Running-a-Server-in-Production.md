@@ -42,9 +42,9 @@ curl -fsS https://install.empirica.dev | sh
 ```
 vi Caddyfile # edit caddyfile to add in details 
 ```
-> truthmarket.com { 
-> reverse-proxy :3000 
-> }
+truthmarket.com { 
+    reverse_proxy :3000 
+}
 ```
 sudo passwd # set password for the gcp instance
 
