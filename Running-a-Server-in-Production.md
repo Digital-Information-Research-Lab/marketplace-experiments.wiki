@@ -41,7 +41,7 @@ curl -fsS https://install.empirica.dev | sh
 ```
 
 ```
-vi Caddyfile # edit caddyfile to add in details 
+sudo vi /etc/caddy/Caddyfile # edit caddyfile with superuser privileges to add in details 
 
 truthmarket.com { 
 
@@ -50,7 +50,7 @@ truthmarket.com {
 ```
 
 ```
-sudo passwd # set password for the gcp instance
+# sudo passwd # I don't think you need to do this; it sets a password for the gcp instance
 
 sudo systemctl stop caddy # stop caddy if it's running
 sudo systemctl start caddy
