@@ -67,6 +67,13 @@ empirica serve < tar.zst filename >
 ```
 
 
+## IP Address 
+
+In order to link your Google Compute Engine VM IP address to https://game.truthmarket.com (or whatever URL you want to associate to it), you will need to request MVA to grant you access to his GoDaddy account and update the IP Address under DNS Settings for truthmarket.com
+
+<img width="1118" alt="Screenshot 2024-10-25 at 2 34 11 PM" src="https://github.com/user-attachments/assets/39e4c5be-f3a7-49c4-ac2c-322535234d8b">
+
+
 ## Troubleshooting
 
 1. Caddyfile permissions: Your caddyfile needs to be readable by the caddy daemon and that means either you create a group and add caddy to it and set up permissions (you really should do this if you're running a production server) OR you set up open permissions `sudo chmod 755 Caddyfile` on your caddyfile and store it as `/etc/caddy/Caddyfile` since that's the location where caddy will directly lift the config from.
