@@ -21,6 +21,7 @@ Then once launched SSH into the instance.
 
 ```
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
 conda create --name fake_news_env python=3.9
 conda activate fake_news_env
 conda install conda-forge::nodejs
