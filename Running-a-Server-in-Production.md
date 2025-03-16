@@ -3,19 +3,37 @@
 Launch a compute cloud VM instance with the right operating system. In this case I tried out the default Debian environment you get when you set up a compute cloud instance. The "deploy a custom image" and then going to marketplace and finding Ubuntu 22.04 is the right way to go it seems.
 
 ### Screencaps
+
+Set an instance name use your name so people know who launched it), select 4 vCPU and 8 GB RAM (you typically won't need more than this unless you are working on a human vs. human player marketplace in which case you will need 16GB RAM but only when you are deploying into production. For testing, always use an 8GB instance). I've shown the production instance below.
+
+<img width="1393" alt="Screenshot 2025-03-15 at 9 07 21 PM" src="https://github.com/user-attachments/assets/671f7613-22cd-43a5-89f2-3f39efeca197" />
+
 I go for Ubuntu 22.04 LTS as shown in the screenshots below 
-<img width="970" alt="Screenshot 2024-08-11 at 7 43 43 PM" src="https://github.com/user-attachments/assets/b7506881-b37f-480c-a682-be8280a673fd">
 
-Set an instance name use your name so people know who launched it), select custom 8 vCPU and 8 GB RAM (you typically won't need more than this unless you are working on a human vs. human player marketplace in which case you might need more).
+<img width="995" alt="Screenshot 2025-03-15 at 9 15 50 PM" src="https://github.com/user-attachments/assets/b2130df1-7485-4abf-8783-d54ecfd6c467" />
 
-You don't need a very large persistent disk so I stick with 10GB balanced persistent disk.
 
-<img width="807" alt="Screenshot 2024-08-11 at 7 45 55 PM" src="https://github.com/user-attachments/assets/5e2d97b1-55cd-4f76-94da-46bb2986de57">
-The above image shows where you need to modify your configurations so that you launch an Ubuntu OS.
 
-You will need some additional settings that will allow you to make firewall rules according to the instance type. You will also need to enable access to other cloud APIs for monitoring and other purposes so follow these carefully.
+You don't need a very large persistent disk so I stick with 10GB balanced persistent disk. But add an additional disk and network tags as shown below.
+<img width="1432" alt="Screenshot 2025-03-15 at 9 07 46 PM" src="https://github.com/user-attachments/assets/110debfc-3e1d-45b3-a9ec-18d8b0a08052" />
 
-<img width="1165" alt="Screenshot 2024-08-11 at 8 21 52 PM" src="https://github.com/user-attachments/assets/38e1480f-9f78-465b-9bc1-9dae511cb458">
+<img width="994" alt="Screenshot 2025-03-15 at 9 08 37 PM" src="https://github.com/user-attachments/assets/c5ce3982-1486-442f-b088-d684f4116d2a" />
+
+We ideally want to take automated backups but because most of the people reading this will be using it for development, you should not need backups. This is purely for cost-optimization and avoiding backup management.
+
+<img width="996" alt="Screenshot 2025-03-15 at 9 08 29 PM" src="https://github.com/user-attachments/assets/7c6e8197-a4e6-433b-a946-a2dc907e7cb3" />
+
+The following images show where you need to modify your configurations so that you launch an Ubuntu OS and then add an additional disk to it in case you run out of space on the primary boot disk (this happens when your conda environment blows up or you have a lot of large files stored in your `~/.cache/` folder).
+
+<img width="987" alt="Screenshot 2025-03-15 at 9 08 58 PM" src="https://github.com/user-attachments/assets/4e4601c2-de9e-46e4-9f26-93fdc3f62d4a" />
+
+<img width="1001" alt="Screenshot 2025-03-15 at 9 08 47 PM" src="https://github.com/user-attachments/assets/038f4849-491f-4384-b375-11070e34c522" />
+
+<img width="994" alt="Screenshot 2025-03-15 at 9 08 37 PM" src="https://github.com/user-attachments/assets/3b1ca6eb-0344-439a-b0c2-8a6ee8dbc9f1" />
+
+You will need some additional settings that will allow you to make firewall rules according to the instance type. You will also need to enable access to other cloud APIs for monitoring and other purposes so follow these carefully. The rules are already set up for you so all you need to do is ensure you tag your compute engine VM instance to apply the rule to your instance.
+
+<img width="1125" alt="Screenshot 2025-03-15 at 9 28 18 PM" src="https://github.com/user-attachments/assets/86d064f3-4166-40f8-ba00-41a6781c4081" />
 
 Then once launched SSH into the instance.
 
