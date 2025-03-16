@@ -59,8 +59,7 @@ curl -fsS https://install.empirica.dev | sh
 ```
 sudo vi /etc/caddy/Caddyfile # edit caddyfile with superuser privileges to add in details 
 
-truthmarket.com { 
-
+:80 { 
     reverse_proxy :3000 
 }
 ```
@@ -97,4 +96,12 @@ In order to link your Google Compute Engine VM IP address to https://game.truthm
 
 2. Killing an existing caddy process on your device: Sometimes caddy throws an error about not being able to bind to a port because an existing caddy process is already running. In that case use `ps aux | grep 'caddy'` to get the `pid` for the older caddy process that you need to kill. Then use `kill <pid>` to kill that process.
 
+3. Installing the google cloud SDK and using the command line interface is much faster than using the visual navigation through [console.cloud.google.com](https://console.cloud.google.com).
 
+```
+    $ gcloud auth login
+    $ gcloud config set project empirica-webserver-438421  # this project ID may change, always check the project you are in before setting this
+    $ gcloud ssh <username>@<compute instance name>
+```
+
+Note: You may need to [add SSH key to a VM](https://cloud.google.com/compute/docs/connect/add-ssh-keys#gcloud) before you can SSH into it without being prompted for your password each time.
