@@ -33,7 +33,11 @@ You will need some additional settings that will allow you to make firewall rule
 
 <img width="1125" alt="Screenshot 2025-03-15 at 9 28 18 PM" src="https://github.com/user-attachments/assets/86d064f3-4166-40f8-ba00-41a6781c4081" />
 
-Then once launched SSH into the instance.
+Then once launched SSH into the instance, run `lsblk` to check if your persistent disks are attached to the machine. This will ensure all the installation of conda environment, python libraries, javascript libraries, and data that you gather from experimental runs, is all stored in a persistent disk so your machine can be deleted and a snapshot of your disk can still be available to attach and use elsewhere.
+
+<img width="682" alt="Screenshot 2025-03-15 at 10 10 26 PM" src="https://github.com/user-attachments/assets/1660c6e1-4c23-4142-bfe8-28f912bab8ba" />
+
+The 24GB persistent disk is the one we will use here.
 
 ```
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
