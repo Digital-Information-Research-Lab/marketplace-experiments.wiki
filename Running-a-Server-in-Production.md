@@ -89,7 +89,7 @@ empirica serve < tar.zst filename >
 
 ## IP Address 
 
-In order to link your Google Compute Engine VM IP address to https://game.truthmarket.com (or whatever URL you want to associate to it), you will need to request MVA to grant you access to his GoDaddy account and update the IP Address under DNS Settings for truthmarket.com
+In order to link your Google Compute Engine VM IP address to https://game.truthmarket.com (or whatever URL you want to associate to it), you will need to request MVA to grant you access to his GoDaddy account and update the IP Address under DNS Settings for truthmarket.com. For now, Swapneel manages this.
 
 <img width="1118" alt="Screenshot 2024-10-25 at 2 34 11 PM" src="https://github.com/user-attachments/assets/39e4c5be-f3a7-49c4-ac2c-322535234d8b">
 
