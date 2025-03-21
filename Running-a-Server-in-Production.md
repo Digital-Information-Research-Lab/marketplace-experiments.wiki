@@ -33,6 +33,8 @@ You will need some additional settings that will allow you to make firewall rule
 
 ## Step 2: Add an external disk to the machine
 
+Note that I named my disk `disk-swapneel-production-instance`, also that I named my mount point, `swapneeldisk` while my username is `swapneelsmehta` so the instructions below need to be reformatted accordingly, based on your own system and naming choices!
+
 Once launched, SSH into the instance, run `lsblk` to check if your persistent disks are attached to the machine. This will ensure all the installation of conda environment, python libraries, javascript libraries, and data that you gather from experimental runs, is all stored in a persistent disk so your machine can be deleted and a snapshot of your disk can still be available to attach and use elsewhere.
 
 The 24GB persistent disk is the one we will use here.
@@ -84,6 +86,11 @@ sudo mount -o discard,defaults /dev/disk/by-id/google-disk-swapneel-production-i
 
 <img width="528" alt="Screenshot 2025-03-21 at 2 09 10 AM" src="https://github.com/user-attachments/assets/d7fc6359-d6af-449c-8a51-081bac73a8c2" />
 You may need the compute storage admin role to write to the disk you have attached. Ask your cloud administrator to provide this to you.
+See some troubleshooting links [here](), or [here](); though ultimately [this]() simple command is what saved me:
+
+```bash
+sudo chown -R swapneelsmehta /mnt/disks/swapneeldisk
+```
 
 ## Step 3: Install conda on the attached disk and run the marketplace experiment
 
