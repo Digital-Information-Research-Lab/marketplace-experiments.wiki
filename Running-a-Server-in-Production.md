@@ -12,8 +12,6 @@ I go for Ubuntu 22.04 LTS as shown in the screenshots below
 
 <img width="995" alt="Screenshot 2025-03-15 at 9 15 50 PM" src="https://github.com/user-attachments/assets/b2130df1-7485-4abf-8783-d54ecfd6c467" />
 
-
-
 You don't need a very large persistent disk so I stick with 10GB balanced persistent disk. But add an additional disk and network tags as shown below.
 <img width="1432" alt="Screenshot 2025-03-15 at 9 07 46 PM" src="https://github.com/user-attachments/assets/110debfc-3e1d-45b3-a9ec-18d8b0a08052" />
 
@@ -33,31 +31,19 @@ You will need some additional settings that will allow you to make firewall rule
 
 <img width="1125" alt="Screenshot 2025-03-15 at 9 28 18 PM" src="https://github.com/user-attachments/assets/86d064f3-4166-40f8-ba00-41a6781c4081" />
 
-Then once launched SSH into the instance, run `lsblk` to check if your persistent disks are attached to the machine. This will ensure all the installation of conda environment, python libraries, javascript libraries, and data that you gather from experimental runs, is all stored in a persistent disk so your machine can be deleted and a snapshot of your disk can still be available to attach and use elsewhere.
+## Step 2: Add an external disk to the machine
 
-<img width="682" alt="Screenshot 2025-03-15 at 10 10 26 PM" src="https://github.com/user-attachments/assets/1660c6e1-4c23-4142-bfe8-28f912bab8ba" />
+Once launched, SSH into the instance, run `lsblk` to check if your persistent disks are attached to the machine. This will ensure all the installation of conda environment, python libraries, javascript libraries, and data that you gather from experimental runs, is all stored in a persistent disk so your machine can be deleted and a snapshot of your disk can still be available to attach and use elsewhere.
 
 The 24GB persistent disk is the one we will use here.
-
-## Step 2: Add an external disk to the machine
 
 ```bash
 lsblk  # list the block devices available on the machine
 ```
 
-```
-NAME         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
-loop0          7:0    0  63.7M  1 loop /snap/core20/2496
-loop1          7:1    0 409.1M  1 loop /snap/google-cloud-cli/315
-loop2          7:2    0  89.4M  1 loop /snap/lxd/31333
-loop3          7:3    0  44.4M  1 loop /snap/snapd/23771
-loop4          7:4    0 409.3M  1 loop /snap/google-cloud-cli/318
-nvme0n1      259:0    0    10G  0 disk
-├─nvme0n1p1  259:1    0   9.9G  0 part /
-├─nvme0n1p14 259:2    0     4M  0 part
-└─nvme0n1p15 259:3    0   106M  0 part /boot/efi
-nvme0n2      259:4    0    24G  0 disk
-```
+<img width="682" alt="Screenshot 2025-03-15 at 10 10 26 PM" src="https://github.com/user-attachments/assets/1660c6e1-4c23-4142-bfe8-28f912bab8ba" />
+
+
 
 ```bash
 ls /dev/disk/by-id/   # list the disks available by their ID assigned at creation
