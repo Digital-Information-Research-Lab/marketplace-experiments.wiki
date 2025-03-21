@@ -44,7 +44,6 @@ lsblk  # list the block devices available on the machine
 <img width="682" alt="Screenshot 2025-03-15 at 10 10 26 PM" src="https://github.com/user-attachments/assets/1660c6e1-4c23-4142-bfe8-28f912bab8ba" />
 
 
-
 ```bash
 ls /dev/disk/by-id/   # list the disks available by their ID assigned at creation
 ```
@@ -81,7 +80,10 @@ sudo mkdir -p /mnt/disks/swapneeldisk    # make a mount point for the disk on th
 sudo mount -o discard,defaults /dev/disk/by-id/google-disk-swapneel-production-instance /mnt/disks/swapneeldisk   # mount the disk
 ```
 
+#### Note: Role Requirements
 
+<img width="528" alt="Screenshot 2025-03-21 at 2 09 10 AM" src="https://github.com/user-attachments/assets/d7fc6359-d6af-449c-8a51-081bac73a8c2" />
+You may need the compute storage admin role to write to the disk you have attached. Ask your cloud administrator to provide this to you.
 
 ## Step 3: Install conda on the attached disk and run the marketplace experiment
 
