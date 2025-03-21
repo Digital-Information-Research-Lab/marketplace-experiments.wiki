@@ -39,6 +39,66 @@ Then once launched SSH into the instance, run `lsblk` to check if your persisten
 
 The 24GB persistent disk is the one we will use here.
 
+## Step 2: Add an external disk to the machine
+
+```bash
+lsblk  # list the block devices available on the machine
+```
+
+```
+NAME         MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0          7:0    0  63.7M  1 loop /snap/core20/2496
+loop1          7:1    0 409.1M  1 loop /snap/google-cloud-cli/315
+loop2          7:2    0  89.4M  1 loop /snap/lxd/31333
+loop3          7:3    0  44.4M  1 loop /snap/snapd/23771
+loop4          7:4    0 409.3M  1 loop /snap/google-cloud-cli/318
+nvme0n1      259:0    0    10G  0 disk
+├─nvme0n1p1  259:1    0   9.9G  0 part /
+├─nvme0n1p14 259:2    0     4M  0 part
+└─nvme0n1p15 259:3    0   106M  0 part /boot/efi
+nvme0n2      259:4    0    24G  0 disk
+```
+
+```bash
+ls /dev/disk/by-id/   # list the disks available by their ID assigned at creation
+```
+
+```
+google-disk-swapneel-production-instance
+google-swapneel-production-instance
+google-swapneel-production-instance-part1
+google-swapneel-production-instance-part14
+google-swapneel-production-instance-part15
+```
+
+```bash
+sudo mkfs.ext4 -m 0 -F -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/disk/by-id/google-disk-swapneel-production-instance
+```
+
+```
+mke2fs 1.46.5 (30-Dec-2021)
+Discarding device blocks: done
+Creating filesystem with 6291456 4k blocks and 1572864 inodes
+Filesystem UUID: 062011b3-e02a-45b0-b3e6-f1a07e1f1711
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+```
+
+```bash
+sudo mkdir -p /mnt/disks/swapneeldisk    # make a mount point for the disk on the machine
+sudo mount -o discard,defaults /dev/disk/by-id/google-disk-swapneel-production-instance /mnt/disks/swapneeldisk   # mount the disk
+```
+
+
+
+## Step 3: Install conda on the attached disk and run the marketplace experiment
+
 ```
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
@@ -47,7 +107,7 @@ conda activate fake_news_env
 conda install conda-forge::nodejs
 ```
 
-## Step 2: 
+#### Download the code by cloning the repository from github
 
 `ssh-keygen` will allow you to generate an SSH key for adding to Github so that you can clone a private repository 
 
