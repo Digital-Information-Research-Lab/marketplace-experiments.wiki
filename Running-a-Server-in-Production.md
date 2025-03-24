@@ -92,6 +92,19 @@ See some troubleshooting links [here](), or [here](); though ultimately [this]()
 sudo chown -R swapneelsmehta /mnt/disks/swapneeldisk
 ```
 
+## Note:
+
+Remember that each time you shut down and restart your machine you will need to (1) reattach the disk (2) tell the system where to find conda!
+
+```
+lsblk  # right now under the MOUNT POINT column, you will not see any path to the disk because it's not mounted
+sudo mount -o discard,defaults /dev/disk/by-id/google-disk-swapneel-production-instance /mnt/disks/swapneeldisk   # mount the disk
+source ~/.bashrc  # this will reinitialize your conda installation that you had placed on the disk you just attached back to the instance in the command above
+lsblk # list the disks again and you'll see it accessible at the mount point 
+conda activate < env name >
+```
+
+
 ## Step 3: Install conda on the attached disk and run the marketplace experiment
 
 ```
