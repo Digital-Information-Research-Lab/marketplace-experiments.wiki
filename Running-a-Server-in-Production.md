@@ -112,7 +112,26 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 conda create --name fake_news_env python=3.9
 conda activate fake_news_env
-conda install conda-forge::nodejs
+```
+
+### Step 4: Install the most recent version of NodeJS (as of March 2025, anaconda and conda-forge don't provide the most recent versions necessary for Empirica to run)
+
+```bash
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
+
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
+
+# Download and install Node.js:
+nvm install 22
+
+# Verify the Node.js version:
+node -v # Should print "v22.14.0".
+nvm current # Should print "v22.14.0".
+
+# Verify npm version:
+npm -v # Should print "10.9.2".
 ```
 
 #### Download the code by cloning the repository from github
