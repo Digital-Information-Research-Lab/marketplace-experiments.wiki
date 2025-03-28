@@ -145,6 +145,7 @@ curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo 
 sudo apt update
 sudo apt install caddy
 curl -fsS https://install.empirica.dev | sh
+empirica upgrade # update to latest version otherwise you will face errors
 ```
 
 ```
